@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TravelNow Korea — Tu próxima aventura en Corea del Sur</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --accent:#e63946; /* rojo coreano */
+      --accent-2:#2a9df4; /* azul para contrastar */
+      --bg-filter: rgba(0,0,0,0.35);
+      --glass: rgba(255,255,255,0.06);
+    }
+    *{box-sizing:border-box}
+    body,html{height:100%;margin:0;font-family:'Noto Sans KR',system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:#fff}
+
+    /* Hero / pantalla principal */
+    .hero{
+      min-height:75vh;
+      display:flex;flex-direction:column;justify-content:space-between;
+      background-image: url('https://images.unsplash.com/photo-1505685296765-3a2736de412f?auto=format&fit=crop&w=1600&q=80');
+      background-size:cover;background-position:center;
+      position:relative;padding:32px;
+    }
+    .hero::after{content:'';position:absolute;inset:0;background:var(--bg-filter)}
+    header{position:relative;display:flex;justify-content:space-between;align-items:center;z-index:2}
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo svg{width:56px;height:56px}
+    .brand{font-weight:700;font-size:1.4rem}
+    nav ul{display:flex;gap:18px;list-style:none;padding:0;margin:0}
+    nav a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600}
+    nav a:hover{background:rgba(255,255,255,0.06)}
+
+    .hero-content{z-index:2;max-width:1100px;margin:40px auto 80px;text-align:center}
+    .hero h1{font-size:clamp(1.6rem,3.8vw,3rem);margin:0 0 8px}
+    .hero p{margin:0 0 20px;opacity:0.95}
+    .cta{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#fff;padding:12px 18px;border-radius:28px;font-weight:700;text-decoration:none}
+
+    /* Main layout */
+    main{background:#0b1220;padding:40px 20px;color:#fff}
+    .container{max-width:1100px;margin:0 auto}
+
+    /* Sección multimedia */
+    .media{display:grid;grid-template-columns:1fr 420px;gap:24px;align-items:start}
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+    .gallery img{width:100%;height:120px;object-fit:cover;border-radius:8px;cursor:pointer;display:block}
+    .video iframe{width:100%;height:240px;border-radius:8px;border:0}
+
+    /* Contact form */
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.03), rgba(255,255,255,0.02));padding:18px;border-radius:12px}
+    label{display:block;font-size:0.9rem;margin-bottom:6px}
+    input, select, textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.08);background:transparent;color:#fff;margin-bottom:12px}
+    button{background:var(--accent);border:0;padding:10px 14px;border-radius:10px;color:#fff;font-weight:700;cursor:pointer}
+
+    /* Contacts list */
+    .contacts{margin-top:18px}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:8px;text-align:left;border-bottom:1px solid rgba(255,255,255,0.04);font-size:0.9rem}
+
+    /* Footer */
+    footer{padding:18px;text-align:center;color:rgba(255,255,255,0.65)}
+
+    /* Modal gallery */
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,0.85);display:flex;align-items:center;justify-content:center;z-index:999;padding:20px;visibility:hidden;opacity:0;transition:all .18s}
+    .modal.open{visibility:visible;opacity:1}
+    .modal img{max-width:94%;max-height:86%;border-radius:8px}
+
+    /* Small screens */
+    @media(max-width:880px){
+      .media{grid-template-columns:1fr}
+      .gallery img{height:100px}
+      .video iframe{height:200px}
+    }
+  </style>
+</head>
+<body>
+  <section class="hero">
+    <header class="container">
+      <div class="logo">
+        <!-- simple logo inspirado en el taegeuk -->
+        <svg viewBox="0 0 100 100" aria-hidden="true">
+          <circle cx="50" cy="50" r="40" fill="#fff" opacity="0.06"></circle>
+          <path d="M50 14 A36 36 0 0 1 86 50 A18 18 0 0 0 50 50 A18 18 0 0 1 50 14 Z" fill="#e63946"></path>
+          <path d="M50 86 A36 36 0 0 1 14 50 A18 18 0 0 0 50 50 A18 18 0 0 1 50 86 Z" fill="#2a9df4"></path>
+        </svg>
+        <div>
+          <div class="brand">TravelNow Korea</div>
+          <div style="font-size:0.8rem;opacity:0.9">여행을 시작하세요 — Empezá tu viaje</div>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#destinos">Destinos</a></li>
+          <li><a href="#promo">Promo</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <div class="hero-content container">
+      <h1>Corea del Sur: cultura, K-pop y aventuras sin fin. ¿Listo para partir?</h1>
+      <p>Es hora de tu próxima aventura en Corea del Sur. Permítenos hacerla inolvidable.</p>
+      <a class="cta" href="#contacto">Planificar mi viaje</a>
+    </div>
+  </section>
+
+  <main>
+    <div class="container">
+      <section id="destinos" class="media">
+        <div>
+          <h2>Galería — Destinos destacados</h2>
+          <div class="gallery card" id="gallery">
+            <img src="https://images.unsplash.com/photo-1505765056433-3c7f9b1d19a6?auto=format&fit=crop&w=800&q=80" alt="Jeju Island" data-large="https://images.unsplash.com/photo-1505765056433-3c7f9b1d19a6?auto=format&fit=crop&w=1600&q=80">
+            <img src="https://images.unsplash.com/photo-1558981403-c0a0f1b7de60?auto=format&fit=crop&w=800&q=80" alt="Seoul night" data-large="https://images.unsplash.com/photo-1558981403-c0a0f1b7de60?auto=format&fit=crop&w=1600&q=80">
+            <img src="https://images.unsplash.com/photo-1547507029-2b7b6f9a1b45?auto=format&fit=crop&w=800&q=80" alt="Gyeongju" data-large="https://images.unsplash.com/photo-1547507029-2b7b6f9a1b45?auto=format&fit=crop&w=1600&q=80">
+            <img src="https://images.unsplash.com/photo-1526481280698-8a12a1d5a7f5?auto=format&fit=crop&w=800&q=80" alt="Busan coast" data-large="https://images.unsplash.com/photo-1526481280698-8a12a1d5a7f5?auto=format&fit=crop&w=1600&q=80">
+            <img src="https://images.unsplash.com/photo-1562440499-64f4c8b6d9b8?auto=format&fit=crop&w=800&q=80" alt="Temple" data-large="https://images.unsplash.com/photo-1562440499-64f4c8b6d9b8?auto=format&fit=crop&w=1600&q=80">
+            <img src="https://images.unsplash.com/photo-1526481280697-c1c6a1a6b4ef?auto=format&fit=crop&w=800&q=80" alt="Korean food" data-large="https://images.unsplash.com/photo-1526481280697-c1c6a1a6b4ef?auto=format&fit=crop&w=1600&q=80">
+          </div>
+        </div>
+
+        <aside class="card video" id="promo">
+          <h3>Video promocional</h3>
+          <!-- Embed de YouTube: reemplazá el id por el video oficial si querés -->
+          <iframe src="https://www.youtube.com/embed/ScMzIvxBSi4" allowfullscreen title="Video promo TravelNow"></iframe>
+
+          <h3 style="margin-top:16px">Música de ambiente</h3>
+          <p style="margin:6px 0 10px 0;opacity:0.9;font-size:0.95rem">Se intentará reproducir automáticamente. Si el navegador lo bloquea aparecerá un control para reproducir.</p>
+          <div style="display:flex;gap:8px;align-items:center">
+            <audio id="ambientAudio" src="assets/ambient-korea.mp3" loop></audio>
+            <button id="audioToggle" aria-pressed="false">Reproducir música</button>
+          </div>
+        </aside>
+      </section>
+
+      <section id="contacto" style="margin-top:28px">
+        <h2>Contacto</h2>
+        <div style="display:grid;grid-template-columns:1fr 420px;gap:18px;align-items:start">
+          <form id="contactForm" class="card" onsubmit="return false;">
+            <label for="name">Nombre</label>
+            <input id="name" required placeholder="Tu nombre">
+
+            <label for="email">Email</label>
+            <input id="email" type="email" required placeholder="tu@ejemplo.com">
+
+            <label for="dest">Destino favorito</label>
+            <select id="dest">
+              <option>Jeju</option>
+              <option>Seúl</option>
+              <option>Busan</option>
+              <option>Gyeongju</option>
+              <option>Otro</option>
+            </select>
+
+            <label for="msg">Mensaje</label>
+            <textarea id="msg" rows="4" placeholder="Contanos qué te interesa"></textarea>
+
+            <div style="display:flex;gap:8px">
+              <button id="saveBtn">Enviar</button>
+              <button id="clearBtn" type="button" style="background:#555">Limpiar formulario</button>
+            </div>
+          </form>
+
+          <div class="card">
+            <h3>Contactos guardados</h3>
+            <div class="contacts" id="contactsWrap">
+              <p style="opacity:0.9">No hay contactos guardados aún.</p>
+            </div>
+            <div style="margin-top:10px;display:flex;gap:8px">
+              <button id="exportBtn" style="background:transparent;border:1px solid rgba(255,255,255,0.08);">Exportar JSON</button>
+              <button id="deleteAllBtn" style="background:#8b0000">Eliminar todos</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">© TravelNow Korea — Diseño inspirado en Corea del Sur · Hecho con ♥</div>
+  </footer>
+
+  <!-- Modal para ver imagen grande -->
+  <div id="modal" class="modal" role="dialog" aria-hidden="true">
+    <img id="modalImg" alt="Ampliado">
+  </div>
+
+  <script>
+    // Gallery modal
+    (function(){
+      const gallery = document.getElementById('gallery');
+      const modal = document.getElementById('modal');
+      const modalImg = document.getElementById('modalImg');
+      gallery.addEventListener('click', (e)=>{
+        const img = e.target.closest('img');
+        if(!img) return;
+        const src = img.dataset.large || img.src;
+        modalImg.src = src;
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden','false');
+      });
+      modal.addEventListener('click', ()=>{ modal.classList.remove('open'); modal.setAttribute('aria-hidden','true'); });
+    })();
+
+    // Audio: intentar autoplay, si falla mostrar botón
+    (function(){
+      const audio = document.getElementById('ambientAudio');
+      const btn = document.getElementById('audioToggle');
+      let playing = false;
+
+      function setBtn(){
+        btn.textContent = playing ? 'Pausar música' : 'Reproducir música';
+        btn.setAttribute('aria-pressed', String(playing));
+      }
+
+      btn.addEventListener('click', async ()=>{
+        if(!playing){
+          try{ await audio.play(); playing = true; }catch(e){ playing = false; }
+        } else {
+          audio.pause(); playing = false;
+        }
+        setBtn();
+      });
+
+      // Intentar autoplay al cargar
+      window.addEventListener('load', async ()=>{
+        try{ await audio.play(); playing = !audio.paused; }catch(e){ playing = false; }
+        setBtn();
+      });
+    })();
+
+    // Contact form + LocalStorage
+    (function(){
+      const key = 'travelnow_contacts_v1';
+      const nameEl = document.getElementById('name');
+      const emailEl = document.getElementById('email');
+      const destEl = document.getElementById('dest');
+      const msgEl = document.getElementById('msg');
+      const saveBtn = document.getElementById('saveBtn');
+      const clearBtn = document.getElementById('clearBtn');
+      const contactsWrap = document.getElementById('contactsWrap');
+      const deleteAllBtn = document.getElementById('deleteAllBtn');
+      const exportBtn = document.getElementById('exportBtn');
+
+      function loadContacts(){
+        try{
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : [];
+        } catch(e){ return []; }
+      }
+      function saveContacts(list){ localStorage.setItem(key, JSON.stringify(list)); }
+      function render(){
+        const list = loadContacts();
+        if(list.length===0){ contactsWrap.innerHTML = '<p style="opacity:0.9">No hay contactos guardados aún.</p>'; return; }
+        let html = '<table><thead><tr><th>Nombre</th><th>Email</th><th>Destino</th><th>Mensaje</th><th></th></tr></thead><tbody>';
+        list.forEach((c,i)=>{
+          html += `<tr><td>${escapeHtml(c.name)}</td><td>${escapeHtml(c.email)}</td><td>${escapeHtml(c.dest)}</td><td>${escapeHtml(c.msg)}</td><td><button data-del="${i}" style="background:#aa2b2b;padding:6px;border-radius:6px;border:0;color:#fff;cursor:pointer">Eliminar</button></td></tr>`
+        });
+        html += '</tbody></table>';
+        contactsWrap.innerHTML = html;
+        contactsWrap.querySelectorAll('button[data-del]').forEach(btn=>{
+          btn.addEventListener('click', ()=>{
+            const idx = Number(btn.getAttribute('data-del'));
+            const arr = loadContacts(); arr.splice(idx,1); saveContacts(arr); render();
+          });
+        });
+      }
+
+      function escapeHtml(str){ if(!str && str!==0) return ''; return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+      saveBtn.addEventListener('click', ()=>{
+        const name = nameEl.value.trim(); const email = emailEl.value.trim(); const dest = destEl.value; const msg = msgEl.value.trim();
+        if(!name || !email){ alert('Completá nombre y email.'); return; }
+        const list = loadContacts();
+        list.push({name,email,dest,msg,ts:Date.now()});
+        saveContacts(list);
+        render();
+        // feedback y limpiar
+        nameEl.value=''; emailEl.value=''; msgEl.value=''; destEl.selectedIndex=0;
+      });
+
+      clearBtn.addEventListener('click', ()=>{ nameEl.value=''; emailEl.value=''; msgEl.value=''; destEl.selectedIndex=0; });
+      deleteAllBtn.addEventListener('click', ()=>{ if(confirm('Eliminar todos los contactos guardados?')){ localStorage.removeItem(key); render(); } });
+      exportBtn.addEventListener('click', ()=>{
+        const data = localStorage.getItem(key) || '[]';
+        const blob = new Blob([data], {type:'application/json'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href = url; a.download = 'travelnow_contacts.json'; a.click(); URL.revokeObjectURL(url);
+      });
+
+      // Inicializar
+      render();
+    })();
+
+    // Smooth anchor scroll
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', (e)=>{
+        const target = document.querySelector(a.getAttribute('href'));
+        if(target){ e.preventDefault(); target.scrollIntoView({behavior:'smooth',block:'start'}); }
+      });
+    });
+  </script>
+</body>
+</html>

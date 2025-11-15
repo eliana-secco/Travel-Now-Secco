@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>TravelNow — Tu próxima aventura</title>
+  <style>
+    /* Reset simple */
+    *{box-sizing:border-box;margin:0;padding:0}
+    body,html{height:100%;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
+
+    /* --- Pantalla principal --- */
+    .hero{
+      min-height:70vh;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:2rem;
+      color:#fff;
+      background-image:linear-gradient(rgba(0,0,0,0.35),rgba(0,0,0,0.35)), url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2000&q=80');
+      background-size:cover;
+      background-position:center;
+    }
+    .brand{display:flex;align-items:center;gap:1rem}
+    .logo{
+      width:72px;height:72px;border-radius:14px;background:linear-gradient(135deg,#ffd166,#ef476f);display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:20px;box-shadow:0 8px 20px rgba(0,0,0,.3)
+    }
+    .brand h1{font-size:clamp(20px,3.5vw,36px);letter-spacing:1px}
+
+    /* Menu de navegación */
+    nav{position:fixed;top:18px;left:18px;right:18px;display:flex;justify-content:flex-end;align-items:center}
+    nav ul{display:flex;gap:1rem;list-style:none}
+    nav a{color:#fff;text-decoration:none;padding:.5rem .9rem;background:rgba(0,0,0,0.25);border-radius:8px;backdrop-filter:blur(4px)}
+
+    /* Contenido principal debajo del hero */
+    main{padding:2rem;max-width:1100px;margin: -40px auto 80px;background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+
+    /* Galería */
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+    .gallery img{width:100%;height:140px;object-fit:cover;border-radius:8px;cursor:pointer;display:block}
+
+    /* Modal lightbox */
+    .modal{position:fixed;inset:0;background:rgba(0,0,0,.8);display:flex;align-items:center;justify-content:center;padding:2rem;z-index:60;visibility:hidden;opacity:0;transition:.18s}
+    .modal.open{visibility:visible;opacity:1}
+    .modal img{max-width:95%;max-height:85%;border-radius:8px}
+
+    /* Video & audio area */
+    .media{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem}
+    iframe{width:100%;height:300px;border-radius:8px}
+    .audio-box{display:flex;flex-direction:column;align-items:center;gap:.5rem;padding:1rem;border:1px solid #eee;border-radius:8px}
+
+    /* Formulario y contactos */
+    form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    form input, form select, form textarea{padding:.7rem;border-radius:8px;border:1px solid #ddd;font-size:14px}
+    form textarea{grid-column:1/ -1;height:110px;resize:vertical}
+    .btn{padding:.7rem 1rem;border-radius:8px;border:none;background:#0ea5a4;color:#fff;cursor:pointer}
+
+    .contacts{margin-top:1rem}
+    table{width:100%;border-collapse:collapse}
+    th,td{padding:.6rem;border-bottom:1px solid #eee;text-align:left}
+    .small{font-size:12px;color:#666}
+
+    /* Responsividad */
+    @media (max-width:800px){
+      .media{grid-template-columns:1fr}
+      nav{justify-content:center}
+      .hero{flex-direction:column;gap:1rem;align-items:flex-start}
+      form{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <ul aria-label="menu navegación">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#video">Video</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero" id="inicio">
+    <div class="brand">
+      <div class="logo">TN</div>
+      <div>
+        <h1>TravelNow</h1>
+        <p class="small">Es hora de tu próxima aventura — Permítenos planificarla para ti</p>
+      </div>
+    </div>
+
+    <div style="max-width:420px;text-align:right">
+      <p class="small">Explora paquetes a medida: playa, montaña, ciudades y experiencias culturales.</p>
+      <a class="btn" href="#contacto">Contáctanos</a>
+    </div>
+  </section>
+
+  <main>
+    <section id="galeria">
+      <h2>Galería de destinos</h2>
+      <p class="small">Haz clic en una imagen para verla ampliada.</p>
+      <div class="gallery" id="gallery">
+        <!-- Imágenes de ejemplo - reemplazá por las tuyas si querés -->
+        <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=60" alt="Playa tropical" data-large>
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=60" alt="Montañas" data-large>
+        <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?auto=format&fit=crop&w=800&q=60" alt="Ciudad nocturna" data-large>
+        <img src="https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=800&q=60" alt="Paisaje natural" data-large>
+        <img src="https://images.unsplash.com/photo-1470770903676-69b98201ea1c?auto=format&fit=crop&w=800&q=60" alt="Aventura" data-large>
+        <img src="https://images.unsplash.com/photo-1526778548025-fa2f459cd5c1?auto=format&fit=crop&w=800&q=60" alt="Ruta" data-large>
+      </div>
+    </section>
+
+    <section id="video" style="margin-top:1.8rem">
+      <h2>Video promocional</h2>
+      <div class="media">
+        <iframe id="promoVideo" src="https://www.youtube.com/embed/dQw4w9WgXcQ" title="Video promocional TravelNow" frameborder="0" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe>
+
+        <div class="audio-box">
+          <div>
+            <strong>Música de ambiente</strong>
+            <p class="small">Se intentará reproducir al cargar. Si tu navegador lo bloquea, usa el botón reproducir.</p>
+          </div>
+          <audio id="bgMusic" src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" preload="auto" loop></audio>
+          <div>
+            <button id="playBtn" class="btn">Reproducir música</button>
+            <button id="pauseBtn" class="btn" style="background:#ef476f;margin-left:.5rem">Pausar</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" style="margin-top:1.8rem">
+      <h2>Contacto</h2>
+      <form id="contactForm">
+        <input type="text" id="name" placeholder="Nombre" required>
+        <input type="email" id="email" placeholder="Email" required>
+        <select id="destino" required>
+          <option value="">Destino favorito</option>
+          <option>Playa</option>
+          <option>Montaña</option>
+          <option>Ciudad</option>
+          <option>Turismo de aventura</option>
+          <option>Cultura</option>
+        </select>
+        <input type="text" id="messageShort" placeholder="Mensaje breve (opcional)">
+        <textarea id="message" placeholder="Mensaje detallado"></textarea>
+        <div style="grid-column:1/-1;display:flex;gap:.5rem;align-items:center">
+          <button type="submit" class="btn">Enviar y guardar</button>
+          <button type="button" id="clearStorage" style="background:#888;color:#fff;border-radius:8px;padding:.6rem .9rem">Borrar todos contactos</button>
+        </div>
+      </form>
+
+      <div class="contacts">
+        <h3>Contactos guardados</h3>
+        <div id="contactsList">(No hay contactos aún)</div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox modal -->
+  <div class="modal" id="lightbox" role="dialog" aria-hidden="true">
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+
+  <script>
+    // ---------- Galería y lightbox ----------
+    const gallery = document.getElementById('gallery');
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+
+    gallery.addEventListener('click', e=>{
+      const img = e.target.closest('img');
+      if(!img) return;
+      const src = img.src;
+      lightboxImg.src = src.replace(/(w=)\d+/, '$1800'); // intento de cargar versión más grande
+      lightbox.classList.add('open');
+      lightbox.setAttribute('aria-hidden','false');
+    });
+    lightbox.addEventListener('click', ()=>{ lightbox.classList.remove('open'); lightbox.setAttribute('aria-hidden','true'); lightboxImg.src = '' });
+
+    // ---------- Música de fondo (intento autoplay) ----------
+    const bgMusic = document.getElementById('bgMusic');
+    const playBtn = document.getElementById('playBtn');
+    const pauseBtn = document.getElementById('pauseBtn');
+
+    function tryAutoPlay(){
+      bgMusic.play().then(()=>{
+        playBtn.textContent = 'Música reproduciéndose';
+      }).catch(()=>{
+        // Si el navegador lo bloquea, mostramos botón para que el usuario la reproduzca
+        playBtn.textContent = 'Reproducir música';
+      });
+    }
+    window.addEventListener('load', ()=>{ tryAutoPlay(); });
+
+    playBtn.addEventListener('click', ()=>{ bgMusic.play().then(()=>playBtn.textContent='Reproduciendo').catch(()=>alert('No se pudo reproducir. Interactúa con la página primero.')) });
+    pauseBtn.addEventListener('click', ()=>{ bgMusic.pause(); playBtn.textContent='Reproducir música' });
+
+    // ---------- Formulario y LocalStorage ----------
+    const STORAGE_KEY = 'travelnow_contacts_v1';
+    const form = document.getElementById('contactForm');
+    const contactsList = document.getElementById('contactsList');
+
+    function loadContacts(){
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if(!raw) return [];
+      try{ return JSON.parse(raw); }catch(e){ return [] }
+    }
+
+    function saveContacts(arr){ localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)) }
+
+    function renderContacts(){
+      const contacts = loadContacts();
+      if(contacts.length===0){ contactsList.innerHTML='(No hay contactos aún)'; return }
+
+      let html = '<table><thead><tr><th>Nombre</th><th>Email</th><th>Destino</th><th>Mensaje</th><th class="small">Acciones</th></tr></thead><tbody>';
+      contacts.slice().reverse().forEach(c=>{
+        html += `<tr><td>${escapeHtml(c.name)}</td><td>${escapeHtml(c.email)}</td><td>${escapeHtml(c.destino)}</td><td>${escapeHtml(c.message)}</td><td><button data-id="${c.id}" class="btn" style="padding:.35rem .6rem">Eliminar</button></td></tr>`;
+      });
+      html += '</tbody></table>';
+      contactsList.innerHTML = html;
+
+      // attach delete handlers
+      contactsList.querySelectorAll('button[data-id]').forEach(b=>{
+        b.addEventListener('click', ()=>{
+          const id = b.getAttribute('data-id');
+          const filtered = loadContacts().filter(x=>String(x.id)!==String(id));
+          saveContacts(filtered);
+          renderContacts();
+        })
+      })
+    }
+
+    function escapeHtml(str){ if(!str && str!==0) return ''; return String(str).replace(/[&<>"']/g, function(m){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m] }); }
+
+    form.addEventListener('submit', e=>{
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const destino = document.getElementById('destino').value;
+      const message = document.getElementById('message').value.trim() || document.getElementById('messageShort').value.trim();
+
+      if(!name || !email || !destino){ alert('Por favor completa nombre, email y destino favorito.'); return }
+
+      const contacts = loadContacts();
+      const newContact = { id: Date.now(), name, email, destino, message };
+      contacts.push(newContact);
+      saveContacts(contacts);
+      renderContacts();
+      form.reset();
+      alert('Contacto guardado localmente.');
+    });
+
+    document.getElementById('clearStorage').addEventListener('click', ()=>{
+      if(!confirm('Borrar todos los contactos guardados?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      renderContacts();
+    });
+
+    // renderizar al inicio
+    renderContacts();
+
+    // ---------- Pequeño ajuste de accesibilidad: salto a anclas suavizado ----------
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{ a.addEventListener('click', e=>{ e.preventDefault(); const t=document.querySelector(a.getAttribute('href')); if(t) t.scrollIntoView({behavior:'smooth'}); }) });
+  </script>
+</body>
+</html>
